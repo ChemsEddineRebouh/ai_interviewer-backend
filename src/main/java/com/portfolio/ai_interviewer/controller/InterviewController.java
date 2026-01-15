@@ -1,5 +1,6 @@
 package com.portfolio.ai_interviewer.controller;
 
+import com.portfolio.ai_interviewer.dto.InterviewChatRequest;
 import com.portfolio.ai_interviewer.dto.InterviewStartRequest;
 import com.portfolio.ai_interviewer.model.Interview;
 import com.portfolio.ai_interviewer.model.InterviewStatus;
@@ -36,8 +37,20 @@ public class InterviewController {
 
         return ResponseEntity.ok(Map.of(
                 "interviewId", interview.getId(),
-                "message", "Interview started successfully",
                 "firstQuestion", firstQuestion
+        ));
+    }
+
+    @PostMapping("/chat")
+    public ResponseEntity<?> chat(@RequestBody InterviewChatRequest request) {
+        String aiResponse = interviewService.chat(
+                request.getInterviewId(),
+                request.getUserMessage(),
+                request.getContext()
+        );
+
+        return ResponseEntity.ok(Map.of(
+                "response", aiResponse
         ));
     }
 }
